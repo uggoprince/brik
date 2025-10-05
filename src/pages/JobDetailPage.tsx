@@ -1,6 +1,6 @@
 import { useParams, useNavigate } from 'react-router-dom';
 import { useJob } from '../hooks/useJobs';
-// import JobDetail from '../components/JobDetail';
+import JobDetail from '../components/JobDetail';
 
 function JobDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -34,7 +34,7 @@ function JobDetailPage() {
       >
         ← Back to Dashboard
       </button>
-      {/* <JobDetail job={job} /> */}
+      <JobDetail job={job} />
     </div>
   );
 }
