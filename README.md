@@ -1,73 +1,130 @@
-# React + TypeScript + Vite
+# Brik - Job Management System
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A field service management application built with React, TypeScript, and Vite. This frontend application connects to a REST API backend for managing jobs, customers, technicians, appointments, invoices, and payments.
 
-Currently, two official plugins are available:
+## Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+**Frontend:**
+- React 19 with TypeScript
+- Vite 7 for fast development and optimized builds
+- TailwindCSS 4 for styling
+- React Router DOM 7 for routing
+- TanStack Query (React Query) for server state management
+- Axios for API requests
+- date-fns for date formatting
 
-## React Compiler
+**Developer Experience:**
+- TypeScript with strict type checking
+- ESLint with TypeScript and React configurations
+- Fast Refresh for instant feedback during development
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Architecture & Tradeoffs
 
-## Expanding the ESLint configuration
+**Why Vite?**
+- Extremely fast dev server with native ESM
+- Optimized production builds using Rollup
+- Built-in TypeScript support
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+**Why TanStack Query?**
+- Automatic caching and background refetching
+- Optimistic updates support
+- Reduced boilerplate for data fetching
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+**Why TailwindCSS?**
+- Utility-first approach for rapid UI development
+- Smaller bundle sizes with purging
+- Consistent design system
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+**API Client Design:**
+- Centralized axios instance in `src/api/client.ts`
+- Type-safe API calls using TypeScript interfaces
+- Environment-based API URL configuration
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Prerequisites
+
+- Node.js 18+ and npm
+- Backend API running on `http://localhost:3001/api` (or configure via `.env`)
+
+## Setup
+
+1. Clone the repository
+2. Install dependencies:
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+3. Create a .env file in the project root folder and add:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- `VITE_API_URL=http://localhost:3001/api`
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+
+## Run Instructions
+
+**Development mode:**
+```bash
+npm run dev
 ```
+The app will be available at `http://localhost:3000`
+
+**Production build:**
+```bash
+npm run build
+```
+Output will be in the `dist/` directory
+
+**Preview production build:**
+```bash
+npm run preview
+```
+
+**Lint code:**
+```bash
+npm run lint
+```
+
+## Available Scripts
+
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start Vite dev server with HMR |
+| `npm run build` | Type check with tsc and build for production |
+| `npm run preview` | Preview production build locally |
+| `npm run lint` | Run ESLint on all source files |
+
+## API Endpoints Used
+
+The frontend expects the following API endpoints:
+
+**Jobs:**
+- `GET /api/jobs` - List jobs (optional status filter)
+- `GET /api/jobs/:id` - Get job details
+- `POST /api/jobs` - Create new job
+- `PATCH /api/jobs/:id/status` - Update job status
+- `POST /api/jobs/:id/appointments` - Create appointment
+- `POST /api/jobs/:id/invoice` - Create invoice
+
+**Customers:**
+- `GET /api/customers` - List customers
+- `POST /api/customers` - Create customer
+
+**Technicians:**
+- `GET /api/technicians` - List technicians
+
+**Payments:**
+- `POST /api/invoices/:id/payments` - Create payment
+
+## Project Structure
+
+```
+src/
+├── api/           # API client and endpoints
+├── components/    # Reusable React components
+├── hooks/         # Custom React hooks
+├── pages/         # Page components
+├── types/         # TypeScript type definitions
+└── utils/         # Utility functions
+```
+
+## Environment Variables
+
+- `VITE_API_URL` - Backend API base URL (default: `http://localhost:3001/api`)
